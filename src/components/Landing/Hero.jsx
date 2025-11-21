@@ -144,41 +144,51 @@ import { Icons } from '../ui/icons';
 const Hero = ({ onGetStarted }) => {
  return (
  <div
+   //  className="
+   //  relative
+   //  h-dvh /* Use dynamic viewport height */
+   //  overflow-hidden/* Clip content */
+   //   flex items-center justify-center /* ← CHANGED: Center the content grid */
+   //  text-white
+   //   "
+   //   >
     className="
     relative
-     h-dvh /* Use dynamic viewport height */
-    overflow-hidden/* Clip content */
-     flex items-center justify-center /* ← CHANGED: Center the content grid */
+    min-h-screen /* Fix: Use min-h-screen for height */
+    pt-32 pb-16 /*  pt-24 Fix: Push content below the fixed 64px (approx. h-16) Navbar .Increased top padding (pt-32) to push content down from Navbar*/
+   overflow-hidden
+   //flex items-center justify-center
     text-white
-     "
-     >
+   "
+   >
      {/* Background with overlay */}
      <div
-     className="absolute top-16 left-0 right-0 bottom-0 bg-cover bg-center bg-no-repeat" /*  `inset-0` instead of `top-16` */
+   //   className="absolute top-16 left-0 right-0 bottom-0 bg-cover bg-center bg-no-repeat" /*  `inset-0` instead of `top-16` */
+   className="absolute inset-0 bg-cover bg-center bg-no-repeat" /* Fix: inset-0 covers full screen */
      style={{
     backgroundImage:
      'url("https://images.unsplash.com/photo-1558211583-d26f610c1eb1?auto=format&fit=crop&q=80&w=1920")',
      }}
      >
-     {/* ← CHANGED: This overlay is now a gradient for better legibility on the left */ }
+     {/* This overlay is now a gradient for better legibility on the left */ }
      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30 backdrop-blur-sm" />
      </div>
 
      {/* Content */}
-        <div className="relative z-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8"> {/*Added max-width and z-10 */ }
-            <div className="grid lg:grid-cols-2 gap-16 items-center"> {/*Increased gap */ }
+        <div className="relative z-10 w-full max-w-7xl px-10"> {/*Added max-width and z-10 */ }
+            <div className="grid lg:grid-cols-2 gap-16 items-center pb-24"> {/*Increased gap */ } {/* Added pb-24 for bottom padding */}
             <motion.div
              initial={{ opacity: 0, x: -20 }}
              animate={{ opacity: 1, x: 0 }}
              transition={{ duration: 0.6 }}
              className="max-w-xl" /* ← CHANGED: Constrained text width */
          >
-             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4">
+             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-4">
              Transform Your Home
              <br />
                 <span className="text-blue-400">Into a Heaven of Peace</span> {/* Brighter color */ }
              </h1>
-             <p className="text-lg sm:text-xl text-gray-200 mb-8"> {/* Brighter text, more margin */ }
+             <p className="text-lg sm:text-xl text-gray-200 mb-8 max-w-lg"> {/* Brighter text, more margin */ }
                 Experience the perfect harmony of technology and tranquility with our smart switchboards.
              Create a space where comfort meets innovation.
              </p>

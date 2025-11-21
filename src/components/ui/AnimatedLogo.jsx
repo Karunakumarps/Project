@@ -169,7 +169,7 @@ const AnimatedLogo = () => {
         </motion.div>
 
         {/* Animated Dots*/}
-        <div className="absolute -right-1 -top-1">
+        {/* <div className="absolute -right-1 -top-1">
           <motion.div
             className="w-2 h-2 bg-blue-400 rounded-full"
             animate={{
@@ -182,8 +182,8 @@ const AnimatedLogo = () => {
               ease: "easeInOut"
             }}
           />
-        </div>
-        <div className="absolute -left-1 -bottom-1">
+        </div> */}
+        {/* <div className="absolute -left-1 -bottom-1">
           <motion.div
             className="w-2 h-2 bg-green-400 rounded-full"
             animate={{
@@ -197,7 +197,7 @@ const AnimatedLogo = () => {
               delay: 0.5
             }}
           />
-        </div>
+        </div> */}
       </motion.div>
 
       {/* Brand Text */}

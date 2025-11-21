@@ -163,12 +163,14 @@ const handleRoleReset = () => {
       <motion.nav
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="fixed top-0 left-0 right-0 z-50 bg-gray-900/100 backdrop-blur-md"
+        className="fixed top-0 left-0 right-0 z-50 bg-gray-900/50  backdrop-blur-md border-gray-700/50"
       >
-        <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-100 mt-2">
+        <div className="container mx-auto px-10 py-4">
+          <div className="flex items-center justify-between">
             <AnimatedLogo />
-            <div className="flex items-center gap-4">  
+            <div className="flex items-center gap-6">  
+
+
               {user? (
                 <>
                   {/* <motion.button
