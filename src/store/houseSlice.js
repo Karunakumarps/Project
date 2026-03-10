@@ -509,20 +509,34 @@ updateSensorPosition: (
   state,
   action
 ) => {
-  const { location, switchboardId, side, choice} = action.payload;
+  const { location, switchboardId, side, choice, isAttached} = action.payload;
   const room = state.flatData.find(r => r.location === location);
   if (!room) return;
 
-  const board = room.switchboards.find(b => b.id === switchboardId);
+  // const board = room.switchboards.find(b => b.id === switchboardId);
+  // if (!board) return;
+
+  // // Ensure sensorPosition is initialized
+  // if (!board.sensorPosition) {
+  //   board.sensorPosition = {
+  //     left: { open: '', ah: '', checkbox: 0  },
+  //     right: { open: '', ah: '', checkbox: 0 },
+  //   };
+  // }
+    let board;
+
+  if (isAttached) {
+    board = room.attachedSwitchboards?.find(b => b.id === switchboardId);
+  } else {
+    board = room.switchboards?.find(b => b.id === switchboardId);
+  }
+
   if (!board) return;
 
-  // Ensure sensorPosition is initialized
-  if (!board.sensorPosition) {
-    board.sensorPosition = {
-      left: { open: '', ah: '', checkbox: 0  },
-      right: { open: '', ah: '', checkbox: 0 },
-    };
-  }
+  board.sensorPosition ??= {
+    left: { open: '', ah: '', checkbox: 0 },
+    right: { open: '', ah: '', checkbox: 0 },
+  };
 
   // Store both picks for that side, leave the other side untouched
    //Store open, ah, and checkbox for the selected side

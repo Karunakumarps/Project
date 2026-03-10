@@ -49,9 +49,9 @@ const AuthModal = ({ isOpen, onClose, mode, onSwitchMode,role,
   });
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault(); 
 if (!role) {
-  console.error("No role selected – cannot continue");
+  console.error("No role selected – cannot continue"); 
   return;
 }
     //force lowercase here before calling your auth functions
@@ -65,7 +65,7 @@ if (!role) {
       role === 'employee'
         ? { employeeId, department, position, phoneNumber }
          : { employeeId: '', department: '', position: '', phoneNumber: '' };
-
+  
      let success = false;
 
     try {

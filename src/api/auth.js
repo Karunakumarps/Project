@@ -27,29 +27,32 @@ const ProfileComponent = () => {
   useEffect(() => {
     if (user?.email) {
       setEmail(user.email);
-    }
+    } 
   }, [user?.email]);
 
 }
 
 export const authApi = {
   
-  login: async (credentials) => {
+  login: async (credentials) => { 
     // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 500));
     try {
       const response = await axios.post(`${import.meta.env.VITE_APP_API_URL}/automation/Customer_Login.php`, 
-       [{
+      // const response = await axios.post(`http://192.168.1.18/i-switch/Customer_Login.php`, 
+       [{ 
         email: credentials.email,
-        password: credentials.password,
-      }],
-      {
+        password: credentials.password, 
+      }], 
+      {  
         headers: {
           'Content-Type': 'application/json'
-        }
+        },
+        // withCredentials: true
+        
       });
-        console.log("Email being sent from authApi:", credentials.email);
-  console.log("Password being sent:", credentials.password);
+      console.log("Email being sent from authApi:", credentials.email);
+      console.log("Password being sent:", credentials.password);
       console.log("data from server" , response.data);
       console.log('Response from API:',response.data.message);
     // if (validateDemoCredentials(credentials.email, credentials.password)) {
@@ -65,12 +68,12 @@ export const authApi = {
   } catch (error) {
     console.error('Error during login:', error.response?.data || error.message);
     throw new Error(error.response?.data?.message || 'Login failed. Please check your credentials.');
-  }
+  } 
   },
 
 
   signup: async (credentials)=> {
-    // Simulate API delay
+    // Simulate API delay 
     //console.log("it is executing");
     await new Promise(resolve => setTimeout(resolve, 500));
     
@@ -83,16 +86,16 @@ export const authApi = {
         email: credentials.email,
         password: credentials.password,
         // only for user role we attach refId
-          refId:
-            credentials.role === "user" && credentials.profile
-              ? (credentials.profile ).refId
+          refId: 
+            credentials.role === "user" && credentials.profile  
+              ? (credentials.profile ).refId 
               : undefined,
           // if employee → spread extra profile fields
-          ...(credentials.role === "employee" && credentials.profile
+          ...(credentials.role === "employee" && credentials.profile 
             ? credentials.profile
             : {}),
       }],
-      {
+      { 
         headers: {
           'Content-Type': 'application/json'
         }
@@ -100,7 +103,7 @@ export const authApi = {
       console.log("outside response variable");
       console.log("dsf" , response.data);
     if (response.data.success) {  
-    return {
+    return { 
       user: response.data.user
       }
       console.log("dsf" , response.data.message);
@@ -114,7 +117,6 @@ export const authApi = {
 
   
   logout: async ( dispatch , navigate) => {
-      
     localStorage.removeItem('token');
     localStorage.clear(); // Optional — clears everything
 
@@ -185,12 +187,11 @@ export const authApi = {
         towerName: '',
         flatNumber: '',
         floor: '',
-        isProfileComplete: false,
+        isProfileComplete: false, 
       }; // Return default profile for new users
     } catch (error) {
       console.error("Error fetching profile:", error);
       throw new Error("Failed to fetch profile");
     }
   }
-  
  };

@@ -83,7 +83,7 @@ export const SensorPositionPopup = ({
               >
                 {opt}
               </button>
-            ))}
+            ))}        
           </div>
         </div>
 
@@ -91,18 +91,18 @@ export const SensorPositionPopup = ({
           <button
             onClick={onClose}
             className="px-4 py-2 rounded bg-purple-500 text-white-700 hover:bg-purple-300"
-           
+ 
           >
             Cancel
-          </button>
+          </button> 
           <button
             onClick={() => {
               if (canConfirm) {
-                onSelect(side, { open, ah ,checkbox: checkbox ? 1 : 0 });
+                onSelect(side, { open: openSel, ah: ahSel, checkbox: checkbox ? 1 : 0 });
                 onClose();
               }
             }}
-            disabled={!canConfirm}
+            disabled={!canConfirm} 
             className={`px-4 py-2 rounded font-medium transition
               ${canConfirm
                 ? 'bg-purple-500 text-white hover:bg-purple-600'

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "../components/Landing/Navbar";
 import Hero from "../components/Landing/Hero";
-// import Features from "../components/Landing/Features";
+import Features from "../components/Landing/Features";
 // import Benefits from "../components/Landing/Benefits";
 // import MobileControlled from "../components/Landing/MobileControlled";
 // import RoomSensor from "../components/Landing/RoomSensor";
@@ -165,8 +165,8 @@ const Landing= () => {
       />
 
       <Hero onGetStarted={handleHeroGetStarted} />
-{/* 
-      <Features /> */}
+
+      <Features />
       {/* <MobileControlled /> */}
       {/* <RoomSensor /> */}
       {/* <Benefits /> */}

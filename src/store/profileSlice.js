@@ -9,11 +9,11 @@ const initialState = {
     location: '',
     siteName: '',
     towerName: '',
-    flatNumber: '',  
+    flatNumber: '',    
     floor: ''
   }
 };
- 
+
 const profileSlice = createSlice({
   name: 'profile',
   initialState,
@@ -31,7 +31,7 @@ const profileSlice = createSlice({
       state.loading = false;
     },
     setFormData: (state, action) => {
-      state.formData = { ...state.formData, ...action.payload };
+      state.formData = { ...state.formData, ...action.payload };   
     }
   }
 });

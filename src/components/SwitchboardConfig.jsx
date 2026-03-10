@@ -98,7 +98,9 @@ const handleBoardMaterialChange = (
       //   setConfigLoading(false);
       //   return;
       // }
+        console.log("SwitchboardConfig useEffect running");
        const targetEmail = selectedEmailFromState ?? authUserEmail;
+        console.log("Target Email:", targetEmail);
   if (!targetEmail) {
     setConfigError("User email not available.");
     setConfigLoading(false);
@@ -106,10 +108,18 @@ const handleBoardMaterialChange = (
   }
 
   // optional: skip fetch if store already has this room
-  if (flatData && flatData.length > 0 && flatData.some(r => r.location === roomName)) {
-    setConfigLoading(false);
-    return;
-  }
+  // if (flatData && flatData.length > 0 && flatData.some(r => r.location === roomName)) {
+  //   setConfigLoading(false);
+  //   return;
+  // }
+
+  const existingRoom = flatData.find(r => r.location === roomName);
+
+if (existingRoom && existingRoom.switchboards?.length > 0) {
+  console.log("Skipping API — already have boards");
+  setConfigLoading(false);
+  return;
+}
 
   let cancelled = false;
       const fetchData = async () => {
@@ -162,8 +172,12 @@ const handleBoardMaterialChange = (
 
            //Check if flat_configs exist and has valid data
            // If server data exists, override default Redux data
-           const flatConfigs = userData.data.flat_configs;    
-          if (flatConfigs && flatConfigs.length > 0) {
+          //  const flatConfigs = userData.data.flat_configs;    
+          // if (flatConfigs && flatConfigs.length > 0) {
+          //Check if flat_configs exist and has valid data
+       const flatConfigs = userData?.flat_configs ?? [];
+       if (flatConfigs.length > 0) {
+
             // Transform each flat to include a 'location' property with the value from 'name'
     const serverFlatData = flatConfigs[0].FlatData; 
 
@@ -171,7 +185,7 @@ const handleBoardMaterialChange = (
         const normalized = normalizeFromBackend(serverFlatData);
 
         console.log("Final normalized data for UI:", normalized);
-       dispatch(loadHouseDataFromServer(normalized));
+      //  dispatch(loadHouseDataFromServer(normalized));
        // Normalize IDs so UI always starts at 1
             serverFlatData.forEach((room) => {
               if (room.switchboards) {
@@ -204,7 +218,6 @@ const handleBoardMaterialChange = (
           setConfigLoading(false);
       }
       };
-
       fetchData();
     }, [user?.email, dispatch]);
   const [selectedMaterial, setSelectedMaterial] = useState('plastic');
@@ -418,7 +431,7 @@ const handleAddSwitchboards = (
         features: { rocker: !currentValue },
         isAttached,
       })
-    );
+    ); 
   };
 
   const handleBoardTypeChange = (

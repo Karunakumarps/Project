@@ -242,7 +242,7 @@ const employeeFromStore = useSelector(
                   }}
                   className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-medium shadow-md"
                 >
-                  + Add Room
+                   Edit Room 
                 </button>
                 <button
                   onClick={() => navigate("/house-configuration", {
@@ -250,7 +250,7 @@ const employeeFromStore = useSelector(
                   })}
                   className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium shadow-md"
                 >
-                  + Add Switchboard
+                  Edit Switchboard
                 </button>
               </div>
             </div>

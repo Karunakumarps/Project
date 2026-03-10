@@ -68,28 +68,47 @@ const HeaderControls = () => {
   //   }
   // };
 
-  const handleLogout = () => {
-      try {
-    localStorage.removeItem("selectedRole"); // only remove role
+  // const handleLogout = () => {
+  //     try {
+  //   localStorage.removeItem("selectedRole"); // only remove role
+  // } catch (e) {
+  //   console.warn("Failed to remove role", e);
+  // }
+
+  // // Reset Redux state
+  // dispatch(resetHouseState());
+  //   dispatch(logout());
+  //   persistor.purge();
+  //   // Reset role & auth state
+  // // setSelectedRole(null);        // force clear role
+  // // setIsRoleSelectorOpen(false); // next login will ask for role
+  // // setIsAuthOpen(false);
+
+  // // Clear persisted Redux state
+  // persistor.purge();
+
+  // // Clear navigation state so cameFromAddHome / showLogout won't persist
+  //   navigate('/landing', { replace: true, state: {} });
+  // };
+
+
+  const handleLogout = async () => {
+  try {
+    localStorage.removeItem("selectedRole");
   } catch (e) {
     console.warn("Failed to remove role", e);
   }
 
   // Reset Redux state
   dispatch(resetHouseState());
-    dispatch(logout());
-    persistor.purge();
-    // Reset role & auth state
-  // setSelectedRole(null);        // force clear role
-  // setIsRoleSelectorOpen(false); // next login will ask for role
-  // setIsAuthOpen(false);
+  dispatch(logout());
 
-  // Clear persisted Redux state
-  persistor.purge();
+  // Clear persisted Redux state (WAIT for it)
+  await persistor.purge();
 
-  // Clear navigation state so cameFromAddHome / showLogout won't persist
-    navigate('/landing', { replace: true, state: {} });
-  };
+  // Navigate after purge completes
+  navigate('/landing', { replace: true });
+};
 
   // Enable keyboard navigation
   // useEffect(() => {
